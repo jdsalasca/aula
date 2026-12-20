@@ -1,59 +1,64 @@
 # Aula
 
-Convierte archivos Markdown en páginas HTML con estilo **papercraft** (papel crema, azul marino,
-terracota y mostaza) y las deja solas: el CSS va incrustado en el HTML, sin dependencias.
+Contenido educativo interactivo hecho con **React + Vite + SCSS**. Nació para el semestre 2026-2 de
+Ingeniería de Sistemas (UNAD): reúne el estado de las materias, las entregas abiertas, los guiones, los
+ejercicios y recursos para practicar.
 
-Nació para las guías de estudio de la UNAD: ejercicios, guiones y textos de foro que antes se veían
-como Markdown plano en el navegador.
-
-## Requisitos
-
-- Python 3.10+
-- `markdown` (`python -m pip install markdown`)
-
-## Uso
+## Correr
 
 ```bash
-# Renderizar un .md al lado, con el mismo nombre y extensión .html
-python aula.py render guia.md
-
-# Elegir salida y título
-python aula.py render guia.md --salida Guia_Bonita.html --titulo "Mi guía"
-
-# Índice de una carpeta con los .html que haya
-python aula.py index .
-
-# Versión
-python aula.py --version
+bun install        # o npm install
+bun run dev        # http://127.0.0.1:5199
+bun run build      # build a dist/
 ```
 
-El título por defecto es el primer `# Título` del Markdown.
+## Páginas
 
-## Qué hace con el Markdown
-
-| Markdown | HTML |
+| Ruta | Qué muestra |
 |---|---|
-| `# Título` | encabezado principal |
-| `## Sección` | sección con viñeta terracota |
-| tablas `| a | b |` | tabla con encabezado |
-| ``` bloques ``` | recuadro de código con borde punteado |
-| `> cita` | recuadro mostaza |
-| `**negrita**`, `*cursiva*`, `[enlace](url)` | igual |
+| `#/` | Inicio: notas de las 7 materias, pendientes de diciembre y cuenta atrás |
+| `#/calculo` | Cálculo Fase 3: enunciado del literal E, guion del video, enlaces de GeoGebra y checklist |
+| `#/arquitectura` | Arquitectura Tarea 3: los 5 temas y los 16 ejercicios con su solución |
+| `#/algebra` | Guía de álgebra binaria y hexadecimal + convertidor en vivo |
+| `#/recursos` | Quiz de práctica y editor para crear tus propios recursos |
+
+## Recursos interactivos
+
+- **Quiz**: 6 preguntas con corrección inmediata y explicación.
+- **Convertidor binario / hexadecimal / decimal** en vivo, con agrupación en nibbles.
+- **Editor de recursos**: crea preguntas, se guardan en `localStorage` y se descargan en JSON.
+- **Checklist** por materia con estado guardado en el navegador.
+- **Tema papel / noche** con variables CSS.
 
 ## Estructura
 
 ```
 aula/
-  aula.py              CLI (render, index)
-  tema/papercraft.css  el tema visual
-  pruebas/test_aula.py prueba de humo
-  README.md
+  index.html
+  vite.config.js
+  src/
+    main.jsx
+    App.jsx                  router y navegación
+    styles/
+      _tokens.scss           variables del tema
+      _base.scss
+      _layout.scss
+      _components.scss
+      main.scss
+    components/              Card, Badge, Checklist, CuentaAtras, Convertidor, Quiz, EditorRecursos
+    pages/                   Inicio, Calculo, Arquitectura, Algebra, Recursos
+    data/contenido.js        el contenido educativo
+  cli/                       herramienta Python para pasar Markdown a HTML con el tema papercraft
+  public/
 ```
 
-## Probar
+## CLI (opcional)
+
+`cli/aula.py` convierte Markdown en HTML con el mismo estilo papercraft:
 
 ```bash
-python -m unittest discover -s pruebas -v
+python cli/aula.py render guia.md
+python cli/aula.py index carpeta
 ```
 
 ## Licencia

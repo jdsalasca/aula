@@ -1,0 +1,80 @@
+// Aula · tokens de diseño
+// Se pueden cambiar aquí o sobrescribir por tema. El tema se aplica con [data-theme].
+
+:root {
+  /* Paleta papercraft */
+  --aula-bg: #f4eee2;
+  --aula-surface: #fffdf8;
+  --aula-surface-2: #f9f4e9;
+  --aula-ink: #22304a;
+  --aula-ink-soft: #4b5563;
+  --aula-muted: #6b6357;
+  --aula-line: #e6dccb;
+  --aula-accent: #b85042;
+  --aula-accent-ink: #ffffff;
+  --aula-navy: #1f3a5f;
+  --aula-gold: #d9a441;
+  --aula-teal: #0e7c86;
+  --aula-ok: #15803d;
+  --aula-ok-bg: #dcfce7;
+  --aula-warn: #92400e;
+  --aula-warn-bg: #fef3c7;
+  --aula-bad: #b91c1c;
+  --aula-bad-bg: #fee2e2;
+
+  /* Formas */
+  --aula-radius: 14px;
+  --aula-radius-sm: 8px;
+  --aula-shadow: 6px 8px 0 rgba(184, 80, 66, .08);
+  --aula-shadow-strong: 8px 10px 0 rgba(34, 48, 74, .18);
+  --aula-grain: radial-gradient(rgba(0, 0, 0, .05) 1px, transparent 1px);
+  --aula-grain-size: 6px;
+
+  /* Tipografía */
+  --aula-font: "Segoe UI", system-ui, Arial, sans-serif;
+  --aula-serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --aula-mono: Consolas, "Courier New", monospace;
+
+  /* Espaciado */
+  --aula-gap: 20px;
+  --aula-pad: 26px;
+  --aula-sidebar: 250px;
+}
+
+[data-theme="noche"] {
+  --aula-bg: #111724;
+  --aula-surface: #1a2333;
+  --aula-surface-2: #202b3f;
+  --aula-ink: #e8eef7;
+  --aula-ink-soft: #c3d0e0;
+  --aula-muted: #93a4ba;
+  --aula-line: #2b3950;
+  --aula-accent: #e0776a;
+  --aula-accent-ink: #1a0f0d;
+  --aula-navy: #7fb2e5;
+  --aula-gold: #f0c16a;
+  --aula-teal: #4fc3cd;
+  --aula-ok: #6ee7a0;
+  --aula-ok-bg: #123524;
+  --aula-warn: #fbbf24;
+  --aula-warn-bg: #3a2c10;
+  --aula-bad: #f87171;
+  --aula-bad-bg: #3d1616;
+  --aula-shadow: 6px 8px 0 rgba(0, 0, 0, .35);
+  --aula-shadow-strong: 8px 10px 0 rgba(0, 0, 0, .5);
+  --aula-grain: radial-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px);
+}
+
+@mixin tarjeta {
+  background: var(--aula-surface);
+  border: 1px solid var(--aula-line);
+  border-radius: 4px var(--aula-radius) 6px calc(var(--aula-radius) + 2px);
+  box-shadow: var(--aula-shadow);
+}
+
+@mixin etiqueta {
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
