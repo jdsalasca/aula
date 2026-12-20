@@ -766,3 +766,26 @@ code.inline {
 @media (max-width: 700px) {
   .mapa__arrow { transform: rotate(90deg); width: 100%; text-align: center; }
 }
+
+// ===== Procedimiento completo de un ejercicio =====
+.ejercicio {
+  display: grid;
+  gap: 10px;
+}
+.cuadro {
+  margin: 0;
+  white-space: pre;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-x: auto;
+}
+.procedimiento {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--aula-ink-soft);
+
+  li { margin-bottom: 4px; }
+  li::marker { color: var(--aula-accent); font-weight: 700; }
+}

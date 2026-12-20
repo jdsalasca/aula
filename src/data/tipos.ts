@@ -98,6 +98,10 @@ export interface Ejercicio {
   tipo: string;
   dado: string;
   pasos?: string;
+  /** Cuadro vertical de la operación (solo operaciones). */
+  cuadro?: string;
+  /** Procedimiento completo paso a paso (con acarreos o préstamos). */
+  procedimiento: string[];
   res: string;
   dec?: number;
 }

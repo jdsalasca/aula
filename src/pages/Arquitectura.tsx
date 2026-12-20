@@ -31,13 +31,23 @@ function NibbleDemo() {
 export default function Arquitectura() {
   const { temas, pasosGuia, criterios, fuentes, conversiones, operaciones, checklist, campus } = ARQUITECTURA;
 
+  /** Subíndice de la base del número de origen: binario o hexadecimal. */
+  const sub = (tipo: string) => (tipo.startsWith("bin") ? "₂" : "₁₆");
+
   const itemsConversiones: ItemAcordeon[] = conversiones.map((c) => ({
     id: c.n,
-    titulo: <><strong>{c.n}.</strong> {c.dado}</>,
+    titulo: <><strong>{c.n}.</strong> {c.dado}{sub(c.tipo)}</>,
     etiqueta: c.tipo,
     contenido: (
-      <div className="formula">
-        {c.pasos} = <b>{c.res}</b>
+      <div className="ejercicio">
+        <div className="formula">
+          {c.dado}{sub(c.tipo)} → <b>{c.res}</b>
+        </div>
+        <ol className="procedimiento">
+          {c.procedimiento.map((p, i) => (
+            <li key={i}>{p}</li>
+          ))}
+        </ol>
       </div>
     ),
   }));
@@ -47,8 +57,13 @@ export default function Arquitectura() {
     titulo: <><strong>{o.n}.</strong> {o.dado}</>,
     etiqueta: o.tipo,
     contenido: (
-      <div className="formula">
-        = <b>{o.res}</b> = {o.dec}₁₀
+      <div className="ejercicio">
+        {o.cuadro && <pre className="formula cuadro">{o.cuadro}</pre>}
+        <ol className="procedimiento">
+          {o.procedimiento.map((p, i) => (
+            <li key={i}>{p}</li>
+          ))}
+        </ol>
       </div>
     ),
   }));
@@ -150,7 +165,11 @@ export default function Arquitectura() {
       </div>
 
       {/* ===== Ejercicios ===== */}
-      <h2 className="seccion-titulo">Los 16 ejercicios, resueltos</h2>
+      <h2 className="seccion-titulo">Los 16 ejercicios, con procedimiento completo</h2>
+      <p className="muted">
+        Abre cada uno: adentro está el cuadro de la operación y el paso a paso columna por columna
+        (con acarreos y préstamos). Copia eso al papel tal cual y tómalo en foto.
+      </p>
       <div className="grid grid--2">
         <Card title="Conversiones (8)" kicker="Tema 2 · a mano alzada" tone="teal">
           <Acordeon items={itemsConversiones} exclusivo />
