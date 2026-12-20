@@ -1,24 +1,36 @@
 import { useEffect, useState } from "react";
-import Quiz from "./Quiz.jsx";
+import type { RecursoCreado } from "../data/tipos";
+import Quiz from "./Quiz";
 
 const CLAVE = "aula:recursos";
 
-const VACIO = { q: "", a: "", b: "", c: "", d: "", ok: 0, why: "" };
+interface Formulario {
+  q: string;
+  a: string;
+  b: string;
+  c: string;
+  d: string;
+  ok: number;
+  why: string;
+}
 
+const VACIO: Formulario = { q: "", a: "", b: "", c: "", d: "", ok: 0, why: "" };
+
+/** Crea preguntas propias, las guarda en localStorage y deja jugarlas. */
 export default function EditorRecursos() {
-  const [recursos, setRecursos] = useState([]);
-  const [form, setForm] = useState(VACIO);
-  const [jugando, setJugando] = useState(null);
+  const [recursos, setRecursos] = useState<RecursoCreado[]>([]);
+  const [form, setForm] = useState<Formulario>(VACIO);
+  const [jugando, setJugando] = useState<number | null>(null);
 
   useEffect(() => {
     try {
-      setRecursos(JSON.parse(localStorage.getItem(CLAVE) || "[]"));
+      setRecursos(JSON.parse(localStorage.getItem(CLAVE) || "[]") as RecursoCreado[]);
     } catch {
       setRecursos([]);
     }
   }, []);
 
-  function guardar(lista) {
+  function guardar(lista: RecursoCreado[]) {
     setRecursos(lista);
     localStorage.setItem(CLAVE, JSON.stringify(lista));
   }
@@ -26,7 +38,7 @@ export default function EditorRecursos() {
   function crear() {
     const ops = [form.a, form.b, form.c, form.d].map((x) => x.trim()).filter(Boolean);
     if (!form.q.trim() || ops.length < 2) return;
-    const recurso = {
+    const recurso: RecursoCreado = {
       id: Date.now(),
       q: form.q.trim(),
       opts: ops,
@@ -37,7 +49,7 @@ export default function EditorRecursos() {
     setForm(VACIO);
   }
 
-  function borrar(id) {
+  function borrar(id: number) {
     guardar(recursos.filter((r) => r.id !== id));
     if (jugando === id) setJugando(null);
   }
@@ -51,7 +63,8 @@ export default function EditorRecursos() {
     URL.revokeObjectURL(a.href);
   }
 
-  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+  const set = (k: keyof Formulario) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
+    setForm({ ...form, [k]: k === "ok" ? Number(e.target.value) : e.target.value });
 
   return (
     <>
@@ -81,7 +94,7 @@ export default function EditorRecursos() {
         <div className="grid grid--2">
           <div>
             <label htmlFor="r-ok">Correcta</label>
-            <select id="r-ok" value={form.ok} onChange={(e) => setForm({ ...form, ok: Number(e.target.value) })}>
+            <select id="r-ok" value={form.ok} onChange={set("ok")}>
               <option value={0}>Opción 1</option>
               <option value={1}>Opción 2</option>
               <option value={2}>Opción 3</option>
@@ -106,13 +119,11 @@ export default function EditorRecursos() {
       <hr />
 
       {recursos.length === 0 && (
-        <p style={{ color: "var(--aula-muted)", fontSize: 14 }}>
-          Todavía no has creado recursos. Los que crees se guardan en este navegador.
-        </p>
+        <p className="muted">Todavía no has creado recursos. Los que crees se guardan en este navegador.</p>
       )}
 
       {recursos.map((r) => (
-        <div className="card card--flat" key={r.id} style={{ marginBottom: 12 }}>
+        <div className="card card--flat editar-item" key={r.id}>
           <div className="card__head">
             <strong>{r.q}</strong>
             <div className="row">

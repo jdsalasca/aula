@@ -1,8 +1,16 @@
 // Contenido educativo de Aula · semestre 2026-2
+import type {
+  CursoArquitectura,
+  CursoCalculo,
+  Materia,
+  Pendiente,
+  Pregunta,
+} from "./tipos";
 
-export const CIERRE = "2026-12-21T23:55:00";
+/** Fecha de cierre de las entregas abiertas (hora local). */
+export const CIERRE: string = "2026-12-21T23:55:00";
 
-export const MATERIAS = [
+export const MATERIAS: Materia[] = [
   { nombre: "Cátedra Unadista", nota: 275, pct: 55.0, pend: "Reto 4 (100), Reto 5 (125)", estado: "ok" },
   { nombre: "Análisis de Datos", nota: 247, pct: 49.0, pend: "Tarea 4 (125), Tarea 5 (125)", estado: "ok" },
   { nombre: "Probabilidad", nota: 225, pct: 45.0, pend: "Tarea 3 (150), Tarea 4 (125)", estado: "ok" },
@@ -12,14 +20,14 @@ export const MATERIAS = [
   { nombre: "Cálculo Integral", nota: 94, pct: 18.8, pend: "Fase 3 (95), Fase 4 (95), Fase 5 (125)", estado: "alerta" },
 ];
 
-export const PENDIENTES_DICIEMBRE = [
+export const PENDIENTES_DICIEMBRE: Pendiente[] = [
   { fecha: "lun 21/12 · 23:55", materia: "Cálculo", entrega: "Fase 3", pts: 95, estado: "abierto" },
   { fecha: "lun 21/12 · 23:55", materia: "Arquitectura", entrega: "Tarea 3", pts: 100, estado: "abierto" },
   { fecha: "dom 27/12 · 23:55", materia: "Gestión", entrega: "Tarea 3", pts: 115, estado: "abierto" },
   { fecha: "sin confirmar", materia: "Cátedra", entrega: "Reto 4", pts: 100, estado: "sin fecha" },
 ];
 
-export const CALCULO = {
+export const CALCULO: CursoCalculo = {
   titulo: "Cálculo Integral · Fase 3",
   cierre: "lunes 21 de diciembre · 23:55",
   puntos: 95,
@@ -42,7 +50,6 @@ export const CALCULO = {
     { t: "3:55–4:30", titulo: "Verificación y significado", dice: "Al derivar se recupera e^(2x)sen(3x). La corriente acumulada mide el arrastre de contaminante; un valor alto indica mayor dispersión." },
     { t: "4:30–4:50", titulo: "Cierre", dice: "Con la condición inicial la corriente queda determinada. Muchas gracias." },
   ],
-  guionMd: "GUION-VIDEO-CALCULO.md",
   checklist: [
     { id: "c1", texto: "Grabar el video del problema 2", pista: "Máximo 5 min. Guion de arriba. Saludo, inglés y desarrollo." },
     { id: "c2", texto: "Subir el video a YouTube como «no listado»" },
@@ -58,16 +65,12 @@ export const CALCULO = {
   ],
 };
 
-export const ARQUITECTURA = {
+export const ARQUITECTURA: CursoArquitectura = {
   titulo: "Arquitectura de Computadores · Tarea 3",
   cierre: "lunes 21 de diciembre · 23:55",
   puntos: 100,
   temas: [
-    {
-      n: 1,
-      nombre: "Sistemas numéricos: base 2 y base 16",
-      resumen: "Dos símbolos (0,1) y dieciséis (0–9, A–F). Cada dígito hexadecimal sintetiza 4 bits: un nibble.",
-    },
+    { n: 1, nombre: "Sistemas numéricos: base 2 y base 16", resumen: "Dos símbolos (0,1) y dieciséis (0–9, A–F). Cada dígito hexadecimal sintetiza 4 bits: un nibble." },
     { n: 2, nombre: "Conversiones a mano alzada", resumen: "8 ejercicios: 4 binario→hexadecimal y 4 hexadecimal→binario." },
     { n: 3, nombre: "Aritmética computacional", resumen: "8 operaciones: 2 sumas y 2 restas binarias (8 bits) y 2 sumas y 2 restas hex (00–FF)." },
     { n: 4, nombre: "Cuadro sinóptico", resumen: "CPU, memoria, controladores de buses y periféricos de E/S." },
@@ -110,7 +113,7 @@ export const ARQUITECTURA = {
   ],
 };
 
-export const QUIZ = [
+export const QUIZ: Pregunta[] = [
   {
     q: "¿Cuántos grupos de 5 se pueden formar con 25 estudiantes?",
     opts: ["6.375.600", "53.130", "120", "25"],

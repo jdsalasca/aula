@@ -1,4 +1,17 @@
-export default function Card({ title, kicker, right, tone = "", className = "", children }) {
+import type { ReactNode } from "react";
+
+interface Props {
+  title?: ReactNode;
+  kicker?: ReactNode;
+  right?: ReactNode;
+  /** Tono de la barra superior: "accent" | "teal" | "navy". */
+  tone?: "" | "accent" | "teal" | "navy";
+  className?: string;
+  children: ReactNode;
+}
+
+/** Tarjeta de papel reutilizable con cabecera opcional. */
+export default function Card({ title, kicker, right, tone = "", className = "", children }: Props) {
   const clases = ["card", tone ? `card--${tone}` : "", className].filter(Boolean).join(" ");
   return (
     <section className={clases}>

@@ -1,15 +1,21 @@
 import { useState } from "react";
+import type { Pregunta } from "../data/tipos";
 
-export default function Quiz({ preguntas }) {
-  const [respuestas, setRespuestas] = useState({});
+interface Props {
+  preguntas: Pregunta[];
+}
 
-  function responder(i, j) {
-    if (respuestas[i] !== undefined) return; // ya contestada
+/** Quiz de opción múltiple con corrección inmediata. */
+export default function Quiz({ preguntas }: Props) {
+  const [respuestas, setRespuestas] = useState<Record<number, number>>({});
+
+  function responder(i: number, j: number) {
+    if (respuestas[i] !== undefined) return;
     setRespuestas((r) => ({ ...r, [i]: j }));
   }
 
   const contestadas = Object.keys(respuestas).length;
-  const aciertos = Object.entries(respuestas).filter(([i, j]) => preguntas[i].ok === j).length;
+  const aciertos = Object.entries(respuestas).filter(([i, j]) => preguntas[Number(i)].ok === j).length;
 
   return (
     <div className="quiz">
@@ -39,8 +45,8 @@ export default function Quiz({ preguntas }) {
         );
       })}
 
-      <div className="row" style={{ justifyContent: "space-between", marginTop: 10 }}>
-        <span style={{ fontSize: 13.5, color: "var(--aula-muted)" }}>
+      <div className="row quiz__pie">
+        <span className="quiz__meta">
           {contestadas} de {preguntas.length} contestadas · {aciertos} correctas
         </span>
         <button className="btn btn--ghost btn--sm" onClick={() => setRespuestas({})}>

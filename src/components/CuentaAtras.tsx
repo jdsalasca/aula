@@ -1,6 +1,12 @@
 import { useEffect, useState } from "react";
 
-export default function CuentaAtras({ fecha }) {
+interface Props {
+  /** Fecha ISO de cierre. */
+  fecha: string;
+}
+
+/** Cuenta regresiva viva hasta la fecha de cierre. */
+export default function CuentaAtras({ fecha }: Props) {
   const [texto, setTexto] = useState("");
 
   useEffect(() => {

@@ -1,6 +1,7 @@
-import Card from "../components/Card.jsx";
-import Convertidor from "../components/Convertidor.jsx";
+import Card from "../components/Card";
+import Convertidor from "../components/Convertidor";
 
+/** Tabla de equivalencias hex / dec / binario (0–F). */
 export function TablaEquivalencias() {
   const filas = Array.from({ length: 8 }, (_, i) => i);
   return (
@@ -20,6 +21,7 @@ export function TablaEquivalencias() {
   );
 }
 
+/** Página de la guía de álgebra binaria y hexadecimal. */
 export default function Algebra() {
   return (
     <>
@@ -33,7 +35,7 @@ export default function Algebra() {
         <Card title="Qué es cada base" kicker="1" tone="accent" className="card--tilt">
           <p>Un sistema <strong>posicional</strong> vale por la posición del dígito: cada posición pesa una potencia de la base.</p>
           <div className="formula">
-            <b>Binario (base 2):</b>  0 y 1.  Posiciones: 8 · 4 · 2 · 1{`\n`}
+            <b>Binario (base 2):</b>  0 y 1.  Posiciones: 8 · 4 · 2 · 1{"\n"}
             <b>Hexadecimal (base 16):</b> 0–9 y A–F.  Posiciones: 256 · 16 · 1
           </div>
           <div className="formula"><b>1 dígito hexadecimal = 4 bits = un nibble</b></div>
@@ -44,9 +46,9 @@ export default function Algebra() {
         </Card>
       </div>
 
-      <div className="grid grid--2" style={{ marginTop: 20 }}>
+      <div className="grid grid--2 seccion">
         <Card title="Binario → hexadecimal" kicker="3" tone="teal">
-          <ol style={{ margin: "0 0 8px", paddingLeft: 20 }}>
+          <ol className="lista-num">
             <li>Agrupa los bits de derecha a izquierda en bloques de 4.</li>
             <li>Si el primer bloque queda incompleto, completa con ceros a la izquierda.</li>
             <li>Cambia cada bloque por su dígito hexadecimal.</li>
@@ -55,7 +57,7 @@ export default function Algebra() {
         </Card>
 
         <Card title="Hexadecimal → binario" kicker="4" tone="teal">
-          <ol style={{ margin: "0 0 8px", paddingLeft: 20 }}>
+          <ol className="lista-num">
             <li>Escribe cada dígito hexadecimal como su bloque de 4 bits.</li>
             <li>Une los bloques y quita los ceros iniciales.</li>
           </ol>
@@ -63,13 +65,13 @@ export default function Algebra() {
         </Card>
       </div>
 
-      <div className="grid grid--2" style={{ marginTop: 20 }}>
+      <div className="grid grid--2 seccion">
         <Card title="Suma binaria" kicker="5" tone="accent">
           <div className="formula">0+0=0 · 0+1=1 · 1+1=10 · 1+1+1=11</div>
           <div className="formula">
             {"  1 0 1 1 0 1 0 1\n+ 0 0 1 1 0 0 1 1\n------------------\n  1 1 1 0 1 0 0 0  = 11101000₂ = 232"}
           </div>
-          <p style={{ fontSize: 13.5, color: "var(--aula-muted)" }}>Comprobación: 181 + 51 = 232.</p>
+          <p className="muted">Comprobación: 181 + 51 = 232.</p>
         </Card>
 
         <Card title="Resta binaria" kicker="6" tone="accent">
@@ -77,7 +79,7 @@ export default function Algebra() {
           <div className="formula">
             {"  1 1 0 1 0 1 1 0\n− 0 1 1 0 1 1 0 0\n------------------\n  0 1 1 0 1 0 1 0  = 01101010₂ = 106"}
           </div>
-          <p style={{ fontSize: 13.5, color: "var(--aula-muted)" }}>Comprobación: 214 − 108 = 106.</p>
+          <p className="muted">Comprobación: 214 − 108 = 106.</p>
         </Card>
 
         <Card title="Suma hexadecimal" kicker="7" tone="navy">
@@ -91,7 +93,7 @@ export default function Algebra() {
         </Card>
       </div>
 
-      <Card title="Convierte en vivo" kicker="Herramienta" tone="teal" style={{ marginTop: 20 }}>
+      <Card title="Convierte en vivo" kicker="Herramienta" tone="teal" className="seccion">
         <Convertidor />
       </Card>
     </>

@@ -30,10 +30,10 @@
   --aula-grain: radial-gradient(rgba(0, 0, 0, .05) 1px, transparent 1px);
   --aula-grain-size: 6px;
 
-  /* Tipografía */
-  --aula-font: "Segoe UI", system-ui, Arial, sans-serif;
-  --aula-serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --aula-mono: Consolas, "Courier New", monospace;
+  /* Tipografía: una sola familia (Inter) en toda la app */
+  --aula-font: "Inter", "Segoe UI", system-ui, Arial, sans-serif;
+  --aula-serif: var(--aula-font);
+  --aula-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
 
   /* Espaciado */
   --aula-gap: 20px;

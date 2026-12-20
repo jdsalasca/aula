@@ -1,8 +1,9 @@
-import { MATERIAS, PENDIENTES_DICIEMBRE, CIERRE } from "../data/contenido.js";
-import Card from "../components/Card.jsx";
-import Badge from "../components/Badge.jsx";
-import CuentaAtras from "../components/CuentaAtras.jsx";
+import { MATERIAS, PENDIENTES_DICIEMBRE, CIERRE } from "../data/contenido";
+import Card from "../components/Card";
+import Badge from "../components/Badge";
+import CuentaAtras from "../components/CuentaAtras";
 
+/** Página de inicio: notas, pendientes de diciembre y bloqueos. */
 export default function Inicio() {
   return (
     <>
@@ -18,13 +19,15 @@ export default function Inicio() {
       <Card title="Materias y notas" kicker="Libro de calificaciones" tone="navy">
         <div className="grid grid--2">
           {MATERIAS.map((m) => (
-            <div key={m.nombre} className="row" style={{ justifyContent: "space-between", borderBottom: "1px dashed var(--aula-line)", paddingBottom: 8 }}>
+            <div key={m.nombre} className="materia-fila">
               <div>
                 <strong>{m.nombre}</strong>
-                <div style={{ fontSize: 12.5, color: "var(--aula-muted)" }}>{m.pend}</div>
+                <div className="materia-fila__pend">{m.pend}</div>
               </div>
-              <div style={{ textAlign: "right" }}>
-                <div className="materia__nota">{m.nota} <span style={{ fontSize: 13, color: "var(--aula-muted)" }}>/ 500</span></div>
+              <div className="materia-fila__nota">
+                <div className="materia__nota">
+                  {m.nota} <span className="materia__de">/ 500</span>
+                </div>
                 <Badge tone={m.estado === "ok" ? "ok" : undefined}>{m.pct}%</Badge>
               </div>
             </div>
@@ -32,7 +35,7 @@ export default function Inicio() {
         </div>
       </Card>
 
-      <div className="grid grid--2" style={{ marginTop: 20 }}>
+      <div className="grid grid--2 seccion">
         <Card title="Pendientes que cierran en diciembre" kicker="Prioridad" tone="accent">
           <table>
             <thead>
@@ -49,18 +52,18 @@ export default function Inicio() {
               ))}
             </tbody>
           </table>
-          <p style={{ fontSize: 13.5, color: "var(--aula-muted)" }}>
+          <p className="muted">
             El resto de entregas (Inglés Task 4, Fases 4, Tareas 4 y 5…) se corre a enero y febrero de 2027.
           </p>
         </Card>
 
         <Card title="Lo que necesito de ti" kicker="Bloqueo" tone="teal">
-          <ol style={{ margin: 0, paddingLeft: 20, fontSize: 14.5 }}>
+          <ol className="lista-num">
             <li><strong>El enlace del video de Cálculo</strong> (YouTube, «no listado»).</li>
             <li><strong>Las fotos</strong> de los 16 ejercicios de Arquitectura a mano alzada.</li>
             <li><strong>El enlace público de la presentación</strong> de Arquitectura.</li>
           </ol>
-          <p style={{ fontSize: 13.5, color: "var(--aula-muted)", marginTop: 10 }}>
+          <p className="muted">
             Con esos tres datos se regeneran los PDF y quedan listos para subir.
           </p>
         </Card>

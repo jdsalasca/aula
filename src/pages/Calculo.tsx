@@ -1,8 +1,9 @@
-import { CALCULO } from "../data/contenido.js";
-import Card from "../components/Card.jsx";
-import Checklist from "../components/Checklist.jsx";
-import Badge from "../components/Badge.jsx";
+import { CALCULO } from "../data/contenido";
+import Card from "../components/Card";
+import Checklist from "../components/Checklist";
+import Badge from "../components/Badge";
 
+/** Página de Cálculo Fase 3: enunciado, guion, GeoGebra y checklist. */
 export default function Calculo() {
   return (
     <>
@@ -17,11 +18,11 @@ export default function Calculo() {
 
       <div className="grid grid--2">
         <Card title="El problema (literal E)" kicker={CALCULO.fuente} tone="teal">
-          <p style={{ fontStyle: "italic" }}>{CALCULO.enunciado}</p>
+          <p className="cita">{CALCULO.enunciado}</p>
           <div className="formula">
-            I′(x) = e^(2x) · sen(3x){`\n`}I(0) = 0
+            I′(x) = e^(2x) · sen(3x){"\n"}I(0) = 0
           </div>
-          <p style={{ fontSize: 13.5, color: "var(--aula-muted)" }}>
+          <p className="muted">
             Método: integración por partes, ∫u dv = u·v − ∫v·du. Se aplica dos veces y se despeja I.
           </p>
         </Card>
@@ -31,10 +32,10 @@ export default function Calculo() {
         </Card>
       </div>
 
-      <Card title="Guion del video (4:50)" kicker="Paso a paso" tone="navy" className="card--tilt" style={{ marginTop: 20 }}>
+      <Card title="Guion del video (4:50)" kicker="Paso a paso" tone="navy" className="seccion">
         <table>
           <thead>
-            <tr><th style={{ width: 90 }}>Tiempo</th><th style={{ width: 200 }}>Bloque</th><th>Qué dices</th></tr>
+            <tr><th className="col-tiempo">Tiempo</th><th className="col-bloque">Bloque</th><th>Qué dices</th></tr>
           </thead>
           <tbody>
             {CALCULO.pasos.map((p) => (
@@ -48,13 +49,13 @@ export default function Calculo() {
         </table>
       </Card>
 
-      <div className="grid grid--2" style={{ marginTop: 20 }}>
+      <div className="grid grid--2 seccion">
         <Card title="Enlaces de GeoGebra" kicker="Verificación" tone="teal">
           {CALCULO.geogebra.map((g) => (
-            <p key={g.n} style={{ marginBottom: 8 }}>
+            <p key={g.n} className="geo-fila">
               <strong>Problema {g.n} · {g.nombre}</strong>
               <br />
-              <a href={g.url} target="_blank" rel="noreferrer" style={{ wordBreak: "break-all", fontSize: 12.5 }}>{g.url}</a>
+              <a className="geo-url" href={g.url} target="_blank" rel="noreferrer">{g.url}</a>
             </p>
           ))}
         </Card>

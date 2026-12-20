@@ -1,8 +1,9 @@
-import { QUIZ } from "../data/contenido.js";
-import Card from "../components/Card.jsx";
-import Quiz from "../components/Quiz.jsx";
-import EditorRecursos from "../components/EditorRecursos.jsx";
+import { QUIZ } from "../data/contenido";
+import Card from "../components/Card";
+import Quiz from "../components/Quiz";
+import EditorRecursos from "../components/EditorRecursos";
 
+/** Página de recursos: quiz de práctica, convertidor y editor de preguntas. */
 export default function Recursos() {
   return (
     <>
@@ -19,7 +20,7 @@ export default function Recursos() {
         <Quiz preguntas={QUIZ} />
       </Card>
 
-      <Card title="Crear recursos" kicker="Editor" tone="teal" style={{ marginTop: 20 }}>
+      <Card title="Crear recursos" kicker="Editor" tone="teal" className="seccion">
         <EditorRecursos />
       </Card>
     </>

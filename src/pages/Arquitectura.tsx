@@ -1,10 +1,35 @@
-import { ARQUITECTURA } from "../data/contenido.js";
-import Card from "../components/Card.jsx";
-import Checklist from "../components/Checklist.jsx";
-import Badge from "../components/Badge.jsx";
+import { ARQUITECTURA } from "../data/contenido";
+import Card from "../components/Card";
+import Checklist from "../components/Checklist";
+import Badge from "../components/Badge";
+import Acordeon, { type ItemAcordeon } from "../components/Acordeon";
 
+/** Página de Arquitectura Tarea 3: temas, 16 ejercicios y checklist. */
 export default function Arquitectura() {
   const { temas, conversiones, operaciones, checklist, campus } = ARQUITECTURA;
+
+  const itemsConversiones: ItemAcordeon[] = conversiones.map((c) => ({
+    id: c.n,
+    titulo: <><strong>{c.n}.</strong> {c.dado}</>,
+    etiqueta: c.tipo,
+    contenido: (
+      <div className="formula">
+        {c.pasos} = <b>{c.res}</b>
+      </div>
+    ),
+  }));
+
+  const itemsOperaciones: ItemAcordeon[] = operaciones.map((o) => ({
+    id: o.n,
+    titulo: <><strong>{o.n}.</strong> {o.dado}</>,
+    etiqueta: o.tipo,
+    contenido: (
+      <div className="formula">
+        = <b>{o.res}</b> = {o.dec}₁₀
+      </div>
+    ),
+  }));
+
   return (
     <>
       <header className="pagehead">
@@ -19,36 +44,26 @@ export default function Arquitectura() {
       <Card title="Los cinco temas" kicker="Qué debe tener la presentación" tone="accent">
         <div className="grid grid--2">
           {temas.map((t) => (
-            <div key={t.n}>
+            <div key={t.n} className="tema">
               <Badge tone="info">Tema {t.n}</Badge>{" "}
               <strong>{t.nombre}</strong>
-              <p style={{ fontSize: 13.5, color: "var(--aula-muted)", margin: "4px 0 12px" }}>{t.resumen}</p>
+              <p className="muted">{t.resumen}</p>
             </div>
           ))}
         </div>
       </Card>
 
-      <div className="grid grid--2" style={{ marginTop: 20 }}>
+      <div className="grid grid--2 seccion">
         <Card title="Conversiones (8)" kicker="Tema 2 · a mano alzada" tone="teal">
-          {conversiones.map((c) => (
-            <details key={c.n} style={{ marginBottom: 6 }}>
-              <summary style={{ cursor: "pointer" }}><strong>{c.n}. {c.dado}</strong> <span style={{ color: "var(--aula-muted)", fontSize: 12 }}>({c.tipo})</span></summary>
-              <div className="formula" style={{ margin: "8px 0 0" }}>{c.pasos} = <b>{c.res}</b></div>
-            </details>
-          ))}
+          <Acordeon items={itemsConversiones} exclusivo />
         </Card>
 
         <Card title="Operaciones (8)" kicker="Tema 3 · a mano alzada" tone="teal">
-          {operaciones.map((o) => (
-            <details key={o.n} style={{ marginBottom: 6 }}>
-              <summary style={{ cursor: "pointer" }}><strong>{o.n}. {o.dado}</strong> <span style={{ color: "var(--aula-muted)", fontSize: 12 }}>({o.tipo})</span></summary>
-              <div className="formula" style={{ margin: "8px 0 0" }}>= <b>{o.res}</b> = {o.dec}₁₀</div>
-            </details>
-          ))}
+          <Acordeon items={itemsOperaciones} exclusivo />
         </Card>
       </div>
 
-      <div className="grid grid--2" style={{ marginTop: 20 }}>
+      <div className="grid grid--2 seccion">
         <Card title="Estado de la entrega" kicker="Checklist" tone="accent">
           <Checklist items={checklist} prefix="arq" />
         </Card>
@@ -61,7 +76,7 @@ export default function Arquitectura() {
               </a>
             ))}
           </div>
-          <p style={{ fontSize: 13.5, color: "var(--aula-muted)", marginTop: 10 }}>
+          <p className="muted seccion-corta">
             En el foro de la Tarea 3 solo hay mensajes del tutor y tuyos: si no hay compañeros que retroalimentar,
             avísale al tutor.
           </p>
