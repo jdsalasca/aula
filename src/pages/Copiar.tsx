@@ -168,12 +168,17 @@ export default function Copiar() {
           préstamos. Primero la chuleta de orden; después los ejercicios del 1 al 16. Toca una casilla
           cuando lo tengas pasado al cuaderno.
         </p>
+        <p className="muted">
+          El número pequeño de abajo es la <strong>base</strong>: ₂ = binario, ₁₆ = hexadecimal. El 16 de
+          16B₁₆ no es un número; es la etiqueta de la base.
+        </p>
       </header>
 
       <div className="copiar__print-head">
         <h1>Arquitectura de Computadores · Tarea 3</h1>
         <p>Cuaderno de copia — 16 ejercicios con procedimiento completo</p>
         <p>Juan David Salas Camargo · 1049650019 · Grupo 202016893_20</p>
+        <p>El subíndice indica la base: ₂ = binario · ₁₆ = hexadecimal</p>
       </div>
 
       <div className="copiar__bar no-print">
