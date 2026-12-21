@@ -14,10 +14,55 @@ interface EjercicioCopia {
   sub: string;
 }
 
+/** Hoja de orden: cómo se hace cada tipo de ejercicio, paso por paso. */
+const ORDEN: { titulo: string; pasos: string[] }[] = [
+  {
+    titulo: "Binario → hexadecimal",
+    pasos: [
+      "Escribe el número binario.",
+      "Sepáralo de derecha a izquierda en grupos de 4 bits.",
+      "Si el primer grupo queda corto, complétalo con ceros a la izquierda.",
+      "Cambia cada grupo por su dígito hexadecimal (0001=1 … 1111=F).",
+      "Escribe el resultado con subíndice 16.",
+    ],
+  },
+  {
+    titulo: "Hexadecimal → binario",
+    pasos: [
+      "Escribe el número hexadecimal.",
+      "Debajo de cada dígito escribe su bloque de 4 bits.",
+      "Une los bloques de izquierda a derecha.",
+      "Quita los ceros del comienzo.",
+      "Escribe el resultado con subíndice 2.",
+    ],
+  },
+  {
+    titulo: "Suma (binaria o hexadecimal)",
+    pasos: [
+      "Alinea los dos números a la derecha.",
+      "Empieza por la columna de la derecha y avanza hacia la izquierda.",
+      "Suma la columna: si da menos que la base, escribe el resultado.",
+      "Si da la base o más, escribe el resto y lleva 1 a la siguiente columna.",
+      "En binario: 1+1=0 y llevo 1. En hex: si pasa de 15, resto 16 y llevo 1.",
+      "Al final, si sobra un acarreo, escríbelo a la izquierda.",
+    ],
+  },
+  {
+    titulo: "Resta (binaria o hexadecimal)",
+    pasos: [
+      "Alinea los dos números a la derecha.",
+      "Empieza por la columna de la derecha y avanza hacia la izquierda.",
+      "Si el dígito de arriba es mayor o igual que el de abajo, resta directo.",
+      "Si el de arriba es menor, pide prestado a la siguiente columna: suma la base arriba (2 o 16) y descuenta 1 en la siguiente.",
+      "Escribe el resultado de cada columna.",
+    ],
+  },
+];
+
 const CLAVE = "aula:copiados:arq";
 
-const LISTA: EjercicioCopia[] = [
-  ...ARQUITECTURA.conversiones.map((c) => ({
+const CONVERSIONES: EjercicioCopia[] = ARQUITECTURA.conversiones
+  .map((c) => ({
     n: c.n,
     tipo: c.tipo,
     dado: c.dado,
@@ -25,8 +70,11 @@ const LISTA: EjercicioCopia[] = [
     procedimiento: c.procedimiento,
     esConversion: true,
     sub: c.tipo.startsWith("bin") ? "₂" : "₁₆",
-  })),
-  ...ARQUITECTURA.operaciones.map((o) => ({
+  }))
+  .sort((a, b) => a.n - b.n);
+
+const OPERACIONES: EjercicioCopia[] = ARQUITECTURA.operaciones
+  .map((o) => ({
     n: o.n,
     tipo: o.tipo,
     dado: o.dado,
@@ -35,12 +83,49 @@ const LISTA: EjercicioCopia[] = [
     procedimiento: o.procedimiento,
     esConversion: false,
     sub: "",
-  })),
-].sort((a, b) => a.n - b.n);
+  }))
+  .sort((a, b) => a.n - b.n);
+
+const LISTA = [...CONVERSIONES, ...OPERACIONES];
+
+interface ItemProps {
+  e: EjercicioCopia;
+  copiado: boolean;
+  onToggle: () => void;
+}
+
+function Item({ e, copiado, onToggle }: ItemProps) {
+  return (
+    <article className={`copiar__item ${copiado ? "is-done" : ""}`}>
+      <div className="copiar__cabeza">
+        <span className="copiar__num">{e.n}</span>
+        <div className="copiar__titulos">
+          <div className="copiar__tipo">{e.tipo}</div>
+          <div className="copiar__enunciado">
+            {e.esConversion ? `${e.dado}${e.sub}` : e.dado}
+          </div>
+        </div>
+        <span className="copiar__res">= {e.res}</span>
+        <label className="copiar__check no-print">
+          <input type="checkbox" checked={copiado} onChange={onToggle} /> Copiado
+        </label>
+      </div>
+
+      {e.cuadro && <pre className="copiar__cuadro">{e.cuadro}</pre>}
+
+      <ol className="copiar__pasos">
+        {e.procedimiento.map((p, i) => (
+          <li key={i}>{p}</li>
+        ))}
+      </ol>
+    </article>
+  );
+}
 
 /**
- * Modo copia: los 16 ejercicios en tarjetas grandes, con su procedimiento
- * completo, casillas para marcar los copiados y botón para imprimir/PDF.
+ * Modo copia: los 16 ejercicios en tarjetas grandes, agrupados en el orden
+ * normal (conversiones 1–8 y operaciones 9–16), con una hoja de orden arriba,
+ * casillas para marcar los copiados y botón para imprimir/PDF.
  */
 export default function Copiar() {
   const [copiados, setCopiados] = useState<Record<number, boolean>>({});
@@ -80,8 +165,8 @@ export default function Copiar() {
         <h1>Los 16 ejercicios para copiar a mano</h1>
         <p>
           Copia cada línea tal como aparece: la guía pide el procedimiento completo, con los acarreos y
-          préstamos. Toca una casilla cuando lo tengas pasado al cuaderno. Con el botón imprimes o guardas
-          esto en PDF.
+          préstamos. Primero la chuleta de orden; después los ejercicios del 1 al 16. Toca una casilla
+          cuando lo tengas pasado al cuaderno.
         </p>
       </header>
 
@@ -110,36 +195,43 @@ export default function Copiar() {
         </div>
       </div>
 
-      <div className="copiar">
-        {LISTA.map((e) => (
-          <article className={`copiar__item ${copiados[e.n] ? "is-done" : ""}`} key={e.n}>
-            <div className="copiar__cabeza">
-              <span className="copiar__num">{e.n}</span>
-              <div className="copiar__titulos">
-                <div className="copiar__tipo">{e.tipo}</div>
-                <div className="copiar__enunciado">
-                  {e.esConversion ? `${e.dado}${e.sub}` : e.dado}
-                </div>
-              </div>
-              <span className="copiar__res">= {e.res}</span>
-              <label className="copiar__check no-print">
-                <input
-                  type="checkbox"
-                  checked={!!copiados[e.n]}
-                  onChange={() => alternar(e.n)}
-                />{" "}
-                Copiado
-              </label>
-            </div>
-
-            {e.cuadro && <pre className="copiar__cuadro">{e.cuadro}</pre>}
-
-            <ol className="copiar__pasos">
-              {e.procedimiento.map((p, i) => (
-                <li key={i}>{p}</li>
+      <h2 className="seccion-titulo">El orden de los pasos, según el tipo</h2>
+      <p className="muted">
+        Copia esta chuleta primero. Los ejercicios 1 a 8 son conversiones y los 9 a 16 son operaciones.
+      </p>
+      <div className="orden-grid">
+        {ORDEN.map((o, i) => (
+          <div className="orden-card" key={o.titulo}>
+            <h3>
+              {i + 1}. {o.titulo}
+            </h3>
+            <ol>
+              {o.pasos.map((p, j) => (
+                <li key={j}>{p}</li>
               ))}
             </ol>
-          </article>
+          </div>
+        ))}
+      </div>
+
+      <h2 className="seccion-titulo">Conversiones · ejercicios 1 a 8</h2>
+      <p className="muted">
+        Primero binario → hexadecimal (1–4); después hexadecimal → binario (5–8).
+      </p>
+      <div className="copiar">
+        {CONVERSIONES.map((e) => (
+          <Item key={e.n} e={e} copiado={!!copiados[e.n]} onToggle={() => alternar(e.n)} />
+        ))}
+      </div>
+
+      <h2 className="seccion-titulo">Operaciones · ejercicios 9 a 16</h2>
+      <p className="muted">
+        Primero sumas binarias (9–10); después restas binarias (11–12); luego sumas hexadecimales
+        (13–14) y por último restas hexadecimales (15–16).
+      </p>
+      <div className="copiar">
+        {OPERACIONES.map((e) => (
+          <Item key={e.n} e={e} copiado={!!copiados[e.n]} onToggle={() => alternar(e.n)} />
         ))}
       </div>
     </>

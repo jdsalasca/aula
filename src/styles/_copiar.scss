@@ -229,3 +229,57 @@
     }
   }
 }
+
+// ===== Hoja de orden (chuleta) =====
+.orden-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 10px 0 8px;
+}
+.orden-card {
+  background: var(--aula-surface);
+  border: 1px solid var(--aula-line);
+  border-left: 4px solid var(--aula-teal);
+  border-radius: 0 10px 10px 0;
+  padding: 12px 16px;
+  box-shadow: var(--aula-shadow);
+  break-inside: avoid;
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-family: var(--aula-font);
+  }
+  ol {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--aula-ink-soft);
+  }
+  li { margin-bottom: 2px; }
+}
+@media (max-width: 760px) {
+  .orden-grid { grid-template-columns: 1fr; }
+}
+@media print {
+  .orden-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 4mm;
+    margin: 2mm 0 4mm;
+  }
+  .orden-card {
+    box-shadow: none;
+    border: 1px solid #22304a;
+    border-left: 1.5px solid #22304a;
+    padding: 3mm 4mm;
+
+    h3 { font-size: 10pt; }
+    ol { font-size: 8.5pt; line-height: 1.4; }
+  }
+  .seccion-titulo {
+    font-size: 13pt;
+    margin: 6mm 0 2mm;
+  }
+}
