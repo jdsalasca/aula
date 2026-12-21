@@ -22,6 +22,7 @@ bunx tsc --noEmit  # chequeo de tipos
 | `#/algebra` | Guía de álgebra binaria y hexadecimal + convertidor en vivo |
 | `#/recursos` | Quiz de práctica y editor para crear tus propios recursos |
 | `#/docs` | Documentos Markdown previsualizados con el parser de Aula (guiones, foros, guías) |
+| `#/copiar` | **Cuaderno de copia**: los 16 ejercicios de Arquitectura en grande, con procedimiento completo, casillas y botón de imprimir/PDF |
 
 ## Recursos interactivos
 

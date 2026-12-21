@@ -1,0 +1,231 @@
+// Aula · modo copia: tarjetas grandes para pasar los ejercicios a mano + estilos de impresion
+
+.copiar {
+  display: grid;
+  gap: 16px;
+}
+
+.copiar__print-head {
+  display: none;
+}
+
+.copiar__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+}
+
+.copiar__progreso {
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+
+.copiar__item {
+  background: var(--aula-surface);
+  border: 1px solid var(--aula-line);
+  border-radius: 6px 14px 8px 16px;
+  box-shadow: var(--aula-shadow);
+  padding: 18px 22px;
+  break-inside: avoid;
+
+  &.is-done {
+    opacity: 0.55;
+  }
+}
+
+.copiar__cabeza {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.copiar__num {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--aula-accent);
+  color: var(--aula-accent-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.copiar__titulos {
+  flex: 1 1 220px;
+}
+
+.copiar__tipo {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--aula-muted);
+  font-weight: 800;
+}
+
+.copiar__enunciado {
+  font-family: var(--aula-mono);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--aula-ink);
+}
+
+.copiar__res {
+  font-family: var(--aula-mono);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--aula-accent);
+  white-space: nowrap;
+}
+
+.copiar__check {
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--aula-muted);
+  cursor: pointer;
+
+  input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--aula-accent);
+  }
+}
+
+.copiar__cuadro {
+  margin: 0 0 12px;
+  padding: 14px 18px;
+  background: var(--aula-surface-2);
+  border: 1.5px dashed color-mix(in srgb, var(--aula-line) 55%, var(--aula-ink));
+  border-radius: 10px;
+  font-family: var(--aula-mono);
+  font-size: 21px;
+  line-height: 1.45;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.copiar__pasos {
+  margin: 0;
+  padding-left: 22px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--aula-ink);
+
+  li {
+    margin-bottom: 4px;
+  }
+
+  li::marker {
+    color: var(--aula-accent);
+    font-weight: 800;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  body::before {
+    display: none !important;
+  }
+
+  .app {
+    display: block !important;
+  }
+
+  .topbar,
+  .sidebar,
+  .footer,
+  .no-print {
+    display: none !important;
+  }
+
+  .main {
+    padding: 0 !important;
+    max-width: none !important;
+    width: auto !important;
+  }
+
+  .copiar__print-head {
+    display: block;
+    margin-bottom: 6mm;
+    border-bottom: 2px solid #22304a;
+    padding-bottom: 3mm;
+
+    h1 {
+      font-size: 17pt;
+      margin: 0 0 2mm;
+    }
+
+    p {
+      margin: 1mm 0;
+      font-size: 10pt;
+    }
+  }
+
+  .copiar {
+    display: block;
+  }
+
+  .copiar__item {
+    box-shadow: none;
+    border: 1.2px solid #22304a;
+    border-radius: 0;
+    margin: 0 0 5mm;
+    padding: 4mm 5mm;
+    opacity: 1 !important;
+  }
+
+  .copiar__num {
+    width: 8mm;
+    height: 8mm;
+    flex-basis: 8mm;
+    font-size: 11pt;
+    background: #22304a;
+    color: #fff;
+  }
+
+  .copiar__enunciado {
+    font-size: 15pt;
+  }
+
+  .copiar__tipo {
+    font-size: 7.5pt;
+  }
+
+  .copiar__res {
+    font-size: 12pt;
+  }
+
+  .copiar__cuadro {
+    font-size: 13pt;
+    padding: 2.5mm 3mm;
+    margin-bottom: 3mm;
+  }
+
+  .copiar__pasos {
+    font-size: 9.5pt;
+    line-height: 1.45;
+
+    li {
+      margin-bottom: 1mm;
+    }
+  }
+}

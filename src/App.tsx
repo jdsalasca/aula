@@ -6,6 +6,7 @@ import Arquitectura from "./pages/Arquitectura";
 import Algebra from "./pages/Algebra";
 import Recursos from "./pages/Recursos";
 import Documentos from "./pages/Documentos";
+import Copiar from "./pages/Copiar";
 
 type Tema = "papel" | "noche";
 
@@ -27,6 +28,7 @@ const NAV: NavGrupo[] = [
     items: [
       { to: "/calculo", label: "Cálculo · Fase 3", sub: "Guion y GeoGebra" },
       { to: "/arquitectura", label: "Arquitectura · Tarea 3", sub: "Temas y ejercicios" },
+      { to: "/copiar", label: "Cuaderno de copia", sub: "Los 16 a mano" },
     ],
   },
   { grupo: "Estudiar", items: [{ to: "/algebra", label: "Álgebra binaria", sub: "Guía paso a paso" }] },
@@ -97,6 +99,7 @@ export default function App() {
             <Route path="/" element={<Inicio />} />
             <Route path="/calculo" element={<Calculo />} />
             <Route path="/arquitectura" element={<Arquitectura />} />
+            <Route path="/copiar" element={<Copiar />} />
             <Route path="/algebra" element={<Algebra />} />
             <Route path="/recursos" element={<Recursos />} />
             <Route path="/docs" element={<Documentos />} />

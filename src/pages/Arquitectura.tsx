@@ -108,6 +108,12 @@ export default function Arquitectura() {
           <a className="btn btn--ghost btn--sm" href={ARQUITECTURA.rubricaPdf} target="_blank" rel="noreferrer">
             Ver rúbrica (PDF)
           </a>
+          <a className="btn btn--teal btn--sm" href="/docs/Cuaderno_de_copia_Arquitectura.pdf" target="_blank" rel="noreferrer">
+            Cuaderno de copia (PDF)
+          </a>
+          <a className="btn btn--teal btn--sm" href="#/copiar">
+            Cuaderno de copia (web)
+          </a>
         </div>
       </Card>
 
